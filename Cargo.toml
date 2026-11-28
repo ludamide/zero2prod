@@ -13,6 +13,23 @@ name = "zero2prod"
 
 [dependencies]
 actix-web = "4"
+chrono = "0.4.45"
+config = "0.15.27"
+serde = { version = "1.0.229", features = ["derive"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[dependencies.sqlx]
+version = "0.9"
+default-features = false
+features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "macros",
+    "postgres",
+    "uuid",
+    "chrono",
+    "migrate",
+]
 
 [dev-dependencies]
 reqwest = "0.13.5"

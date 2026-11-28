@@ -1,0 +1,16 @@
+[advisories]
+# Review these ignores periodically (e.g. January 2027): once actix-web / actix-http
+# release versions that depend on h2 0.4 and cookie 0.18, run `cargo update`
+# and remove the entries below.
+ignore = [
+    # h2 "unbounded empty DATA frames" (low severity). Fixed in h2 0.4.16, but
+    # actix-http 3.22 requires h2 ^0.3.27, so we can't upgrade it ourselves.
+    # Dependency path: zero2prod -> actix-web -> actix-http -> h2.
+    { id = "RUSTSEC-2026-0258", reason = "h2 0.3 pulled in by actix-http 3.22; low severity, waiting for an upstream update" },
+
+    # cookie "private cookie nonces can repeat in processes that fork". Fixed in
+    # cookie 0.18.3, but actix-web 4.20 requires cookie ^0.16. Only affects apps that
+    # call fork() and then add private cookies in several processes, which we don't.
+    # Dependency path: zero2prod -> actix-web -> cookie.
+    { id = "RUSTSEC-2026-0594", reason = "cookie 0.16 pulled in by actix-web 4.20; we don't call fork() or use private cookies" },
+]
