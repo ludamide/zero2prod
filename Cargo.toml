@@ -13,9 +13,9 @@ name = "zero2prod"
 
 [dependencies]
 actix-web = "4"
-chrono = "0.4.45"
 config = "0.15.27"
 serde = { version = "1.0.229", features = ["derive"] }
+time = "0.3.55"
 uuid = { version = "1.29.3", features = ["v4"] }
 
 [dependencies.sqlx]
@@ -27,7 +27,7 @@ features = [
     "macros",
     "postgres",
     "uuid",
-    "chrono",
+    "time",
     "migrate",
 ]
 
