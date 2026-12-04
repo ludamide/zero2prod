@@ -1,0 +1,44 @@
+services:
+  - name: zero2prod
+    type: web
+    runtime: docker
+    plan: free
+    region: frankfurt
+    autoDeployTrigger: commit
+    healthCheckPath: /health_check
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    numInstances: 1
+    envVars:
+      - key: APP_DATABASE__USERNAME
+        fromDatabase:
+          name: zero2prod-db
+          property: user
+      - key: APP_DATABASE__PASSWORD
+        fromDatabase:
+          name: zero2prod-db
+          property: password
+      - key: APP_DATABASE__HOST
+        fromDatabase:
+          name: zero2prod-db
+          property: host
+      - key: APP_DATABASE__PORT
+        fromDatabase:
+          name: zero2prod-db
+          property: port
+      - key: APP_DATABASE__DATABASE_NAME
+        fromDatabase:
+          name: zero2prod-db
+          property: database
+
+databases:
+  - name: zero2prod-db
+    plan: free
+    storageAutoscalingEnabled: false
+    region: frankfurt
+    ipAllowList:
+      - source: 37.11.243.54/32
+        description: my_machine
+    postgresMajorVersion: "18"
+    databaseName: newsletter
+    user: postgres
