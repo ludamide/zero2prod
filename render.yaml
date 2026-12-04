@@ -41,4 +41,4 @@ databases:
         description: my_machine
     postgresMajorVersion: "18"
     databaseName: newsletter
-    user: postgres
+    user: my_user
