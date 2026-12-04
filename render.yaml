@@ -30,8 +30,6 @@ services:
         fromDatabase:
           name: zero2prod-db
           property: database
-      - key: APP_DATABASE_REQUIRE_SSL
-        value: "false"
 
 databases:
   - name: zero2prod-db
