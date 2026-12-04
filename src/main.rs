@@ -14,6 +14,10 @@ async fn main() -> std::io::Result<()> {
 
     let configuration = get_configuration().expect("Failed to read configuration.");
 
+    println!(
+        "APP_DATABASE__HOST={:?}",
+        std::env::var("APP_DATABASE__HOST")
+    );
     let db = &configuration.database;
     println!(
         "DB host={} port={} db={}",
