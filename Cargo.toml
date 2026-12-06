@@ -27,7 +27,9 @@ tracing-subscriber = { version = "0.3.23", features = [
     "registry",
     "env-filter",
 ] }
+unicode-segmentation = "1.13.3"
 uuid = { version = "1.29.3", features = ["v4"] }
+validator = { version = "0.21.0", features = ["derive"] }
 
 [dependencies.sqlx]
 version = "0.9"
@@ -43,4 +45,8 @@ features = [
 ]
 
 [dev-dependencies]
+claims = "0.8.0"
+fake = { version = "5.1.0", features = ["derive"] }
+quickcheck = "1.1.0"
+quickcheck_macros = "1.2.0"
 reqwest = "0.13.5"
