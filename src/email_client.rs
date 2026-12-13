@@ -152,8 +152,6 @@ mod tests {
         let _ = email_client
             .send_email(email(), &subject(), &content(), &content())
             .await;
-
-        // mock expectations are checked on drop
     }
 
     #[tokio::test]

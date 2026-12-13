@@ -30,6 +30,11 @@ services:
         fromDatabase:
           name: zero2prod-db
           property: database
+      - key: APP_APPLICATION__BASE_URL
+        fromService:
+          name: zero2prod
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
 
 databases:
   - name: zero2prod-db

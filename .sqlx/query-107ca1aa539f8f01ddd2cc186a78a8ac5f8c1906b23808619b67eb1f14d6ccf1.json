@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT email, name FROM subscriptions;",
+  "query": "SELECT email, name, status FROM subscriptions;",
   "describe": {
     "columns": [
       {
@@ -24,6 +24,17 @@
             "name": "name"
           }
         }
+      },
+      {
+        "ordinal": 2,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "subscriptions",
+            "name": "status"
+          }
+        }
       }
     ],
     "parameters": {
@@ -31,8 +42,9 @@
     },
     "nullable": [
       false,
+      false,
       false
     ]
   },
-  "hash": "ba20effdca00d762d9b1be53b32d1d7adcb286c69f1c4413f892ca04f4957bdc"
+  "hash": "107ca1aa539f8f01ddd2cc186a78a8ac5f8c1906b23808619b67eb1f14d6ccf1"
 }
