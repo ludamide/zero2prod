@@ -1,6 +1,10 @@
 .env
+.dockerignore
+render.yaml
+bacon.toml
+deny.toml
+Dockerfile
 target/
 tests/
-Dockerfile
 scripts/
 migrations/

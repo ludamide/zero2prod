@@ -29,19 +29,6 @@ mod tests {
         rand::{SeedableRng, rngs::StdRng},
     };
 
-    #[derive(Debug, Clone)]
-    struct ValidEmailFixture(pub String);
-
-    impl quickcheck::Arbitrary for ValidEmailFixture {
-        fn arbitrary(g: &mut quickcheck::Gen) -> Self {
-            let seed = u64::arbitrary(g);
-            let mut rng = StdRng::seed_from_u64(seed);
-
-            let email = SafeEmail().fake_with_rng(&mut rng);
-            Self(email)
-        }
-    }
-
     #[test]
     fn empty_string_is_rejected() {
         let email = "".to_string();
@@ -58,6 +45,19 @@ mod tests {
     fn email_missing_subject_is_rejected() {
         let email = "@domain.com".to_string();
         assert_err!(SubscriberEmail::parse(email));
+    }
+
+    #[derive(Debug, Clone)]
+    struct ValidEmailFixture(pub String);
+
+    impl quickcheck::Arbitrary for ValidEmailFixture {
+        fn arbitrary(g: &mut quickcheck::Gen) -> Self {
+            let seed = u64::arbitrary(g);
+            let mut rng = StdRng::seed_from_u64(seed);
+
+            let email = SafeEmail().fake_with_rng(&mut rng);
+            Self(email)
+        }
     }
 
     #[quickcheck_macros::quickcheck]
