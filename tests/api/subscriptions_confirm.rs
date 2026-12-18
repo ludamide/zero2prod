@@ -1,8 +1,9 @@
-use crate::helpers::spawn_app;
 use wiremock::{
     Mock, ResponseTemplate,
     matchers::{method, path},
 };
+
+use crate::helpers::spawn_app;
 
 #[actix_web::test]
 async fn confirmations_without_token_are_rejected_with_a_400() {

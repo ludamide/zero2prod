@@ -1,6 +1,7 @@
-use crate::domain::SubscriberEmail;
 use reqwest::Client;
 use secrecy::{ExposeSecret, SecretString};
+
+use crate::domain::SubscriberEmail;
 
 pub struct EmailClient {
     http_client: Client,
@@ -75,7 +76,6 @@ struct Address<'a> {
 
 #[cfg(test)]
 mod tests {
-    use crate::{domain::SubscriberEmail, email_client::EmailClient};
     use claims::{assert_err, assert_ok};
     use fake::{
         Fake, Faker,
@@ -89,6 +89,8 @@ mod tests {
         Mock, MockServer, Request, ResponseTemplate,
         matchers::{any, header, header_exists, method, path},
     };
+
+    use crate::{domain::SubscriberEmail, email_client::EmailClient};
 
     struct SendEmailBodyMatcher;
 
@@ -111,27 +113,6 @@ mod tests {
                 false
             }
         }
-    }
-
-    fn subject() -> String {
-        Sentence(1..2).fake()
-    }
-
-    fn content() -> String {
-        Paragraph(1..10).fake()
-    }
-
-    fn email() -> SubscriberEmail {
-        SubscriberEmail::parse(SafeEmail().fake()).unwrap()
-    }
-
-    fn email_client(base_url: String) -> EmailClient {
-        EmailClient::new(
-            base_url,
-            email(),
-            SecretString::from(Faker.fake::<String>()),
-            std::time::Duration::from_millis(200),
-        )
     }
 
     #[tokio::test]
@@ -204,5 +185,26 @@ mod tests {
             .send_email(&email(), &subject(), &content(), &content())
             .await;
         assert_err!(outcome);
+    }
+
+    fn subject() -> String {
+        Sentence(1..2).fake()
+    }
+
+    fn content() -> String {
+        Paragraph(1..10).fake()
+    }
+
+    fn email() -> SubscriberEmail {
+        SubscriberEmail::parse(SafeEmail().fake()).unwrap()
+    }
+
+    fn email_client(base_url: String) -> EmailClient {
+        EmailClient::new(
+            base_url,
+            email(),
+            SecretString::from(Faker.fake::<String>()),
+            std::time::Duration::from_millis(200),
+        )
     }
 }
