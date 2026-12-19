@@ -1,11 +1,14 @@
+use std::net::TcpListener;
+
 use actix_web::{
     App, HttpServer,
+    cookie::Key,
     dev::Server,
     web::{Data, resource},
 };
-use secrecy::SecretString;
+use actix_web_flash_messages::{FlashMessagesFramework, storage::CookieMessageStore};
+use secrecy::{ExposeSecret, SecretString};
 use sqlx::postgres::{PgPool, PgPoolOptions};
-use std::net::TcpListener;
 use tracing_actix_web::TracingLogger;
 
 use crate::{
@@ -63,8 +66,6 @@ impl Application {
 
 pub struct ApplicationBaseUrl(pub String);
 
-pub struct HmacSecret(pub SecretString);
-
 pub fn get_connection_pool(configuration: &DatabaseSettings) -> PgPool {
     PgPoolOptions::new()
         .acquire_timeout(std::time::Duration::from_secs(2))
@@ -81,10 +82,14 @@ pub fn run(
     let db_pool = Data::new(db_pool);
     let email_client = Data::new(email_client);
     let base_url = Data::new(ApplicationBaseUrl(base_url));
-    let hmac_secret = Data::new(HmacSecret(hmac_secret));
+
+    let message_store =
+        CookieMessageStore::builder(Key::from(hmac_secret.expose_secret().as_bytes())).build();
+    let message_framework = FlashMessagesFramework::builder(message_store).build();
 
     let server = HttpServer::new(move || {
         App::new()
+            .wrap(message_framework.clone())
             .wrap(TracingLogger::default())
             .service(resource("/health_check").get(health_check))
             .service(resource("/subscriptions").post(subscribe))
@@ -95,7 +100,6 @@ pub fn run(
             .app_data(db_pool.clone())
             .app_data(email_client.clone())
             .app_data(base_url.clone())
-            .app_data(hmac_secret.clone())
     })
     .listen(listener)?
     .run();

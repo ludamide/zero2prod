@@ -14,7 +14,7 @@ pub struct Parameters {
 pub enum ConfirmationError {
     #[error(transparent)]
     UnexpectedError(#[from] anyhow::Error),
-    #[error("There is no subscriber associated with the provided token.")]
+    #[error("There is no subscriber associated with the provided token")]
     UnknownToken,
 }
 
