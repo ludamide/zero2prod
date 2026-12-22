@@ -35,6 +35,20 @@ services:
           name: zero2prod
           type: web
           envVarKey: RENDER_EXTERNAL_URL
+      - key: APP_REDIS_URI
+        fromService:
+          name: zero2prod-redis
+          type: keyvalue
+          property: connectionString
+
+  - name: zero2prod-redis
+    type: keyvalue
+    plan: free
+    region: frankfurt
+    ipAllowList:
+      - source: 37.11.243.54/32
+        description: my_machine
+    maxmemoryPolicy: volatile-ttl
 
 databases:
   - name: zero2prod-db
